@@ -12,7 +12,8 @@ Personal portfolio of **Devi Sree Honne**, a final-year B.Tech CSE (AI & ML) stu
 - **Hero** with an illustrated fairytale cover (dusk in light mode, midnight in dark mode), a fairytale-princess avatar whose eyes follow your cursor (or finger) and blink, and a typing role line
 - **Liquid glass** navbar, tiles, pills and buttons over softly drifting colour orbs, with a sheen that follows the pointer
 - **Sections:** at-a-glance stats, about, scrolling tech stack, research paper and patent, experience accordion, featured projects, education and certifications, GitHub activity heatmap, and links
-- **Projects page** with category filters and a card for every project
+- **Projects page** (`/projects`) with category filters and a card for every project
+- **Resume page** (`/resume`) showing the PDF in the page, with Download and Open buttons; phones get a sharp image preview
 - **Light and dark themes**, saved per visitor, with no flash on load
 - Responsive down to phone width (with a glass bottom tab bar on phones), keyboard accessible, and respects reduced-motion settings
 
@@ -22,22 +23,27 @@ Personal portfolio of **Devi Sree Honne**, a final-year B.Tech CSE (AI & ML) stu
 Devisree-portfolio/
 ├── public/
 │   ├── favicon.svg
-│   └── resume.pdf                 # linked from "View Resume"
+│   ├── resume.pdf                 # shown on /resume
+│   ├── resume-preview.png         # phone preview of the PDF (generated)
+│   └── _redirects                 # Netlify: serve index.html for /resume etc.
 ├── scripts/
-│   └── update-github-activity.mjs # refreshes the heatmap data
+│   ├── update-github-activity.mjs # refreshes the heatmap data
+│   └── resume-preview.py          # renders resume-preview.png from the PDF
 ├── src/
 │   ├── data/
 │   │   ├── site.js                # ← all text and links live here
 │   │   └── github-activity.json   # contribution calendar (generated)
 │   ├── pages/
 │   │   ├── HomePage.jsx
-│   │   └── ProjectsPage.jsx
+│   │   ├── ProjectsPage.jsx
+│   │   └── ResumePage.jsx
 │   ├── components/                # Navbar, Hero, CoverArt, Avatar, Research,
 │   │   │                          # Experience, ProjectCard, GitHubActivity, Footer…
 │   │   └── ui/                    # SkyToggle, Gloss/Shimmer buttons, GooglyEyesButton, AmbientOrbs
-│   ├── App.jsx                    # theme + tiny hash router (#/ and #/projects)
+│   ├── App.jsx                    # theme + tiny router (/, /projects, /resume)
 │   └── index.css                  # design tokens (light/dark) and animations
 ├── resume.tex                     # LaTeX source of the resume
+├── vercel.json                    # Vercel: serve index.html for /resume etc.
 └── index.html
 ```
 
@@ -59,17 +65,20 @@ npm run dev        # http://localhost:5173
 | `npm run preview` | Serve the production build locally |
 | `npm run lint` | Lint with oxlint |
 | `npm run update:activity` | Refresh the GitHub heatmap (needs the GitHub CLI, `gh auth login`) |
+| `npm run resume:preview` | Re-render the phone preview of the resume (needs `pip install pymupdf`) |
 
 ## Updating content
 
 - **Text, projects, experience, links:** edit `src/data/site.js`.
-- **Resume:** rebuild `resume.tex` (`pdflatex resume.tex`) and copy the PDF to `public/resume.pdf`.
+- **Resume:** rebuild `resume.tex` (`pdflatex resume.tex`), copy the PDF to `public/resume.pdf`, then run `npm run resume:preview`.
 - **Avatar photo:** save it as `public/avatar.jpg` and pass `src="/avatar.jpg"` to `<Avatar />` in `src/components/Hero.jsx`.
 - **Colours:** change the tokens at the top of `src/index.css` (`--accent`, `--bg`, …); dark-mode values sit under `[data-theme="dark"]`.
 
 ## Deployment
 
-The site is static, so any static host works. On Vercel or Netlify use build command `npm run build` and output directory `dist`. For GitHub Pages under a sub-path, set `base: "/Devisree-portfolio/"` in `vite.config.js` first.
+The site is static, so any static host works: build command `npm run build`, output directory `dist`.
+
+Pages such as `/resume` and `/projects` are handled in the browser, so the host must serve `index.html` for them. This is already set up for Vercel (`vercel.json`), Netlify (`public/_redirects`) and GitHub Pages (the build writes `dist/404.html`). On GitHub Pages, serve it from a custom domain or a `<user>.github.io` repo; a project sub-path like `/Devisree-portfolio/` would also need `base` set in `vite.config.js`.
 
 ## License
 
