@@ -10,9 +10,9 @@ import ResumePage from "./pages/ResumePage";
 // Tiny path router: "/", "/projects" and "/resume". A section on the home page
 // is targeted with a normal anchor, e.g. "/#research".
 const PAGES = {
-  "/": "Devi Sree Honne · AI/ML Research",
-  "/projects": "Projects · Devi Sree Honne",
-  "/resume": "Resume · Devi Sree Honne",
+  "/": "Devi Sree Honne",
+  "/projects": "Devi Sree Honne",
+  "/resume": "Devi Sree Honne",
 };
 
 function readRoute() {
