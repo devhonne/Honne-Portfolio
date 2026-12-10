@@ -50,6 +50,19 @@ export default function App() {
     }
   }, [route]);
 
+  // Liquid-glass sheen: point the highlight of the glass under the pointer at it.
+  useEffect(() => {
+    const onMove = (e) => {
+      const el = e.target.closest?.(".liquid-glass");
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      el.style.setProperty("--my", `${e.clientY - r.top}px`);
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
+  }, []);
+
   const navigate = useCallback((to) => {
     window.location.hash = to;
   }, []);
