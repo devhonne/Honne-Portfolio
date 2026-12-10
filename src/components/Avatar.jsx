@@ -1,9 +1,48 @@
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
 
 // Original fairytale-princess portrait (a nod to the Cinderella story: golden
-// updo, glass-blue gown and a glass-drop necklace).
+// updo, glass-blue gown and a glass-drop necklace). Her eyes follow the cursor,
+// or your finger on touch screens.
 // To use a photo instead, put it at public/avatar.jpg and pass src="/avatar.jpg".
+
+const EYE_RANGE = 1.9; // how far (in SVG units) the irises can travel
+const EYES_AT = { x: 60 / 120, y: 59 / 120 }; // midpoint between the eyes, as a fraction of the box
+
+function useGaze(boxRef) {
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const sx = useSpring(x, { stiffness: 260, damping: 22, mass: 0.6 });
+  const sy = useSpring(y, { stiffness: 260, damping: 22, mass: 0.6 });
+
+  useEffect(() => {
+    const lookAt = (px, py) => {
+      const box = boxRef.current?.getBoundingClientRect();
+      if (!box) return;
+      const cx = box.left + box.width * EYES_AT.x;
+      const cy = box.top + box.height * EYES_AT.y;
+      const dx = px - cx;
+      const dy = py - cy;
+      const reach = Math.min(1, Math.hypot(dx, dy) / 180);
+      const angle = Math.atan2(dy, dx);
+      x.set(Math.cos(angle) * EYE_RANGE * reach);
+      y.set(Math.sin(angle) * EYE_RANGE * 0.8 * reach);
+    };
+
+    const onMove = (e) => {
+      lookAt(e.clientX, e.clientY);
+    };
+
+    window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("pointerdown", onMove, { passive: true });
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerdown", onMove);
+    };
+  }, [boxRef, x, y]);
+
+  return { x: sx, y: sy };
+}
 
 function Eye({ cx, gaze, closed, happy }) {
   return (
@@ -158,7 +197,8 @@ function Princess({ gaze, closed, happy }) {
 }
 
 export default function Avatar({ src }) {
-  const gaze = { x: 0, y: 0 };
+  const boxRef = useRef(null);
+  const gaze = useGaze(boxRef);
   const [boops, setBoops] = useState([]);
 
   const boop = () => {
@@ -170,6 +210,7 @@ export default function Avatar({ src }) {
   return (
     <div className="relative">
       <motion.button
+        ref={boxRef}
         type="button"
         onClick={boop}
         aria-label="Say hi to the princess"
