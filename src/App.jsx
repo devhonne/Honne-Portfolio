@@ -4,14 +4,26 @@ import Footer from "./components/Footer";
 import AmbientOrbs from "./components/ui/AmbientOrbs";
 import HomePage from "./pages/HomePage";
 import ProjectsPage from "./pages/ProjectsPage";
+import ResumePage from "./pages/ResumePage";
 
-// Tiny hash router: "#/" is home, "#/projects" is the projects page.
-// A section on home can be targeted with "#/?s=research".
+// Tiny path router: "/", "/projects" and "/resume". A section on the home page
+// is targeted with a normal anchor, e.g. "/#research".
+const PAGES = {
+  "/": "Devi Sree Honne · AI/ML Research",
+  "/projects": "Projects · Devi Sree Honne",
+  "/resume": "Resume · Devi Sree Honne",
+};
+
 function readRoute() {
-  const hash = window.location.hash.replace(/^#/, "") || "/";
-  const [path, query = ""] = hash.split("?");
-  const section = new URLSearchParams(query).get("s");
-  return { path: path === "/projects" ? "/projects" : "/", section };
+  // Links from the old hash version (#/projects, #/?s=research) move to real paths.
+  const { hash } = window.location;
+  if (hash.startsWith("#/")) {
+    const [legacyPath, query = ""] = hash.slice(1).split("?");
+    const section = new URLSearchParams(query).get("s");
+    window.history.replaceState(null, "", (legacyPath || "/") + (section ? `#${section}` : ""));
+  }
+  const path = window.location.pathname.replace(/\/+$/, "") || "/";
+  return { path: path in PAGES ? path : "/", section: window.location.hash.slice(1) || null };
 }
 
 function useTheme() {
@@ -34,10 +46,14 @@ export default function App() {
   const [theme, toggleTheme] = useTheme();
 
   useEffect(() => {
-    const onHash = () => setRoute(readRoute());
-    window.addEventListener("hashchange", onHash);
-    return () => window.removeEventListener("hashchange", onHash);
+    const onPop = () => setRoute(readRoute());
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
   }, []);
+
+  useEffect(() => {
+    document.title = PAGES[route.path];
+  }, [route.path]);
 
   // Scroll to a home section, or to the top on page change.
   useEffect(() => {
@@ -64,7 +80,8 @@ export default function App() {
   }, []);
 
   const navigate = useCallback((to) => {
-    window.location.hash = to;
+    window.history.pushState(null, "", to);
+    setRoute(readRoute());
   }, []);
 
   return (
@@ -72,7 +89,9 @@ export default function App() {
       <AmbientOrbs />
       <Navbar route={route} navigate={navigate} theme={theme} onToggleTheme={toggleTheme} />
       <main className="flex-1 pt-20 sm:pt-24">
-        {route.path === "/projects" ? <ProjectsPage /> : <HomePage navigate={navigate} />}
+        {route.path === "/projects" && <ProjectsPage />}
+        {route.path === "/resume" && <ResumePage />}
+        {route.path === "/" && <HomePage navigate={navigate} />}
       </main>
       <Footer />
     </div>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowRight, ArrowUpRight, BadgeCheck, MapPin } from "lucide-react";
+import { ArrowRight, BadgeCheck, MapPin } from "lucide-react";
 import CoverArt from "./CoverArt";
 import Avatar from "./Avatar";
 import { GlossButton, ShimmerButton } from "./ui/Buttons";
@@ -44,7 +44,7 @@ export default function Hero({ navigate }) {
         </div>
         <div className="grid grid-cols-2 gap-2.5 sm:mt-4 sm:flex sm:gap-3">
           <GlossButton
-            href="#/projects"
+            href="/projects"
             onClick={(e) => {
               e.preventDefault();
               navigate("/projects");
@@ -53,8 +53,15 @@ export default function Hero({ navigate }) {
           >
             View Projects <ArrowRight size={16} />
           </GlossButton>
-          <ShimmerButton href={profile.resume} target="_blank" rel="noreferrer" className="max-sm:px-3 max-sm:text-sm">
-            View Resume <ArrowUpRight size={16} />
+          <ShimmerButton
+            href="/resume"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate("/resume");
+            }}
+            className="max-sm:px-3 max-sm:text-sm"
+          >
+            View Resume <ArrowRight size={16} />
           </ShimmerButton>
         </div>
       </div>

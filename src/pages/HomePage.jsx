@@ -52,7 +52,7 @@ export default function HomePage({ navigate }) {
           </div>
           <div className="mt-6 flex justify-center">
             <a
-              href="#/projects"
+              href="/projects"
               onClick={(e) => {
                 e.preventDefault();
                 navigate("/projects");
@@ -73,7 +73,7 @@ export default function HomePage({ navigate }) {
         </Section>
 
         <Section id="links">
-          <SocialLinks />
+          <SocialLinks navigate={navigate} />
         </Section>
       </div>
     </div>

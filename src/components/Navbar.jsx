@@ -11,8 +11,8 @@ import { profile } from "../data/site";
 const links = [
   { label: "Home", icon: Home, to: "/", match: (r) => r.path === "/" && r.section !== "research" },
   { label: "Projects", icon: FolderKanban, to: "/projects", match: (r) => r.path === "/projects" },
-  { label: "Research", icon: FlaskConical, to: "/?s=research", match: (r) => r.section === "research" },
-  { label: "Resume", icon: FileText, href: profile.resume, external: true },
+  { label: "Research", icon: FlaskConical, to: "/#research", match: (r) => r.path === "/" && r.section === "research" },
+  { label: "Resume", icon: FileText, to: "/resume", match: (r) => r.path === "/resume" },
   { label: "Let's talk", icon: Mail, href: `mailto:${profile.email}` },
 ];
 
@@ -21,7 +21,7 @@ const spring = { type: "spring", stiffness: 420, damping: 32 };
 function linkProps(l, navigate) {
   if (l.href) return { href: l.href, ...(l.external ? { target: "_blank", rel: "noreferrer" } : {}) };
   return {
-    href: `#${l.to}`,
+    href: l.to,
     onClick: (e) => {
       e.preventDefault();
       navigate(l.to);
@@ -98,7 +98,7 @@ export default function Navbar({ route, navigate, theme, onToggleTheme }) {
       <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
         <div className="liquid-glass mx-auto flex h-14 max-w-5xl items-center justify-between rounded-full pr-2.5 pl-5 sm:h-16 sm:pr-3 sm:pl-7">
           <a
-            href="#/"
+            href="/"
             onClick={(e) => {
               e.preventDefault();
               navigate("/");
