@@ -1,3 +1,5 @@
+import { useRef, useState } from "react";
+import { motion, useMotionValue, useSpring } from "framer-motion";
 import { Heart } from "lucide-react";
 import GooglyEyesButton from "./ui/GooglyEyesButton";
 import { profile } from "../data/site";
@@ -75,6 +77,75 @@ function FooterArt() {
   );
 }
 
+// Big edge-to-edge name at the very bottom. The letters are squeezed to fit the
+// width exactly (lengthAdjust), which turns the serif into a tall, condensed
+// wordmark. A soft rose spotlight follows the pointer across it.
+function NameWordmark({ name }) {
+  const svgRef = useRef(null);
+  const [lit, setLit] = useState(false);
+  const x = useMotionValue(500);
+  const y = useMotionValue(120);
+  const sx = useSpring(x, { stiffness: 200, damping: 28 });
+  const sy = useSpring(y, { stiffness: 200, damping: 28 });
+
+  const track = (e) => {
+    const r = svgRef.current?.getBoundingClientRect();
+    if (!r) return;
+    x.set(((e.clientX - r.left) / r.width) * 1000);
+    y.set(((e.clientY - r.top) / r.height) * 214);
+  };
+
+  const text = (props) => (
+    <text
+      x="0"
+      y="204"
+      textLength="1000"
+      lengthAdjust="spacingAndGlyphs"
+      fontFamily="'Instrument Serif', Georgia, serif"
+      fontSize="262"
+      {...props}
+    >
+      {name}
+    </text>
+  );
+
+  return (
+    <svg
+      ref={svgRef}
+      viewBox="0 0 1000 214"
+      className="block w-full select-none"
+      role="img"
+      aria-label={name}
+      onPointerMove={track}
+      onPointerEnter={() => setLit(true)}
+      onPointerLeave={() => setLit(false)}
+    >
+      <defs>
+        <linearGradient id="wm-fade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="var(--ink)" stopOpacity="0.16" />
+          <stop offset="1" stopColor="var(--ink)" stopOpacity="0.03" />
+        </linearGradient>
+        <linearGradient id="wm-glow" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#f4a7c1" />
+          <stop offset="0.5" stopColor="var(--accent)" />
+          <stop offset="1" stopColor="#b9a8f0" />
+        </linearGradient>
+        <radialGradient id="wm-spot">
+          <stop offset="0" stopColor="#fff" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0" />
+        </radialGradient>
+        <mask id="wm-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="214">
+          <motion.circle cx={sx} cy={sy} r="210" fill="url(#wm-spot)" />
+        </mask>
+      </defs>
+      {text({ fill: "url(#wm-fade)" })}
+      <motion.g mask="url(#wm-mask)" initial={false} animate={{ opacity: lit ? 1 : 0 }} transition={{ duration: 0.35 }}>
+        {text({ fill: "url(#wm-glow)" })}
+      </motion.g>
+    </svg>
+  );
+}
+
 export default function Footer() {
   return (
     <footer className="mt-10 border-t border-line-soft">
@@ -97,7 +168,10 @@ export default function Footer() {
           <span className="footer-float absolute top-10 right-[20%] text-accent/50" style={{ animationDelay: "1.4s" }} aria-hidden="true">♥</span>
           <FooterArt />
         </div>
-        <p className="pb-8 text-xs text-muted">© {YEAR} {profile.name}</p>
+        <p className="text-xs text-muted">© {YEAR} {profile.name}. All rights reserved.</p>
+      </div>
+      <div className="mx-auto mt-6 max-w-6xl overflow-hidden px-3 sm:px-6">
+        <NameWordmark name={profile.name} />
       </div>
     </footer>
   );
