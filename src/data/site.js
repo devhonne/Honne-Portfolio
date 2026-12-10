@@ -7,7 +7,6 @@ export const profile = {
     "AI/ML Researcher",
     "Computer Vision",
     "TinyML on tiny hardware",
-    "Quantum ML Explorer",
     "Agentic AI Builder",
   ],
   tagline: "Final-year B.Tech CSE (AI & ML) · SRM University AP",
