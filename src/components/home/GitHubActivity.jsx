@@ -1,5 +1,5 @@
-import activity from "../data/github-activity.json";
-import { profile } from "../data/site";
+import activity from "../../data/github-activity.json";
+import { profile } from "../../data/site";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 

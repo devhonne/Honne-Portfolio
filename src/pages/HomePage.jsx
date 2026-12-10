@@ -1,14 +1,14 @@
 import { ArrowRight } from "lucide-react";
-import Hero from "../components/Hero";
-import Section from "../components/Section";
-import Highlights from "../components/Highlights";
-import TechMarquee from "../components/TechMarquee";
-import Research from "../components/Research";
-import Experience from "../components/Experience";
-import Education from "../components/Education";
-import GitHubActivity from "../components/GitHubActivity";
-import SocialLinks from "../components/SocialLinks";
-import ProjectCard from "../components/ProjectCard";
+import Hero from "../components/home/Hero";
+import Section from "../components/shared/Section";
+import Highlights from "../components/home/Highlights";
+import TechMarquee from "../components/home/TechMarquee";
+import Research from "../components/home/Research";
+import Experience from "../components/home/Experience";
+import Education from "../components/home/Education";
+import GitHubActivity from "../components/home/GitHubActivity";
+import SocialLinks from "../components/home/SocialLinks";
+import ProjectCard from "../components/shared/ProjectCard";
 import { about, profile, projects } from "../data/site";
 
 export default function HomePage({ navigate }) {

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import { Check, Copy, Heart } from "lucide-react";
-import GooglyEyesButton from "./ui/GooglyEyesButton";
-import { profile } from "../data/site";
+import GooglyEyesButton from "../ui/GooglyEyesButton";
+import { profile } from "../../data/site";
 
 const YEAR = new Date().getFullYear();
 

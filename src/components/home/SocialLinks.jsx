@@ -1,7 +1,7 @@
 import { SiGithub } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa6";
 import { FileText, Mail } from "lucide-react";
-import { profile } from "../data/site";
+import { profile } from "../../data/site";
 
 const items = [
   { label: "GitHub", href: profile.links.github, Icon: SiGithub },

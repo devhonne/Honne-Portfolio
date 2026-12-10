@@ -1,5 +1,5 @@
 import { Award, GraduationCap } from "lucide-react";
-import { certifications, education } from "../data/site";
+import { certifications, education } from "../../data/site";
 
 export default function Education() {
   return (

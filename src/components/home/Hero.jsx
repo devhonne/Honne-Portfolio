@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, BadgeCheck, MapPin } from "lucide-react";
-import CoverArt from "./CoverArt";
-import Avatar from "./Avatar";
-import EmailPill from "./EmailPill";
-import { GlossButton, ShimmerButton } from "./ui/Buttons";
-import { profile } from "../data/site";
+import CoverArt from "../shared/CoverArt";
+import Avatar from "../shared/Avatar";
+import EmailPill from "../shared/EmailPill";
+import { GlossButton, ShimmerButton } from "../ui/Buttons";
+import { profile } from "../../data/site";
 
 function useTypewriter(words, { type = 85, erase = 45, hold = 1500 } = {}) {
   const [index, setIndex] = useState(0);

@@ -23,30 +23,34 @@ Personal portfolio of **Devi Sree Honne**, a final-year B.Tech CSE (AI & ML) stu
 
 ```text
 honne-Portfolio/
-├── public/
-│   ├── favicon.svg
-│   ├── resume.pdf                 # shown on /resume
+├── resume/
+│   └── resume.tex                 # LaTeX source of the resume (edit this)
+├── public/                        # served as-is
+│   ├── resume.pdf                 # built resume, served at /resume.pdf
 │   ├── resume-preview.png         # phone preview of the PDF (generated)
+│   ├── favicon.svg
 │   └── _redirects                 # Netlify: serve index.html for /resume etc.
 ├── scripts/
-│   ├── update-github-activity.mjs # refreshes the heatmap data
-│   └── resume-preview.py          # renders resume-preview.png from the PDF
+│   ├── build-resume.mjs           # resume.tex → public/resume.pdf + preview
+│   ├── resume-preview.py          # renders resume-preview.png from the PDF
+│   └── update-github-activity.mjs # refreshes the heatmap data
 ├── src/
 │   ├── data/
 │   │   ├── site.js                # ← all text and links live here
 │   │   └── github-activity.json   # contribution calendar (generated)
-│   ├── pages/
-│   │   ├── HomePage.jsx
-│   │   ├── ProjectsPage.jsx
-│   │   └── ResumePage.jsx
-│   ├── components/                # Navbar, Hero, CoverArt, Avatar, Research,
-│   │   │                          # Experience, ProjectCard, GitHubActivity, Footer…
+│   ├── pages/                     # HomePage, ProjectsPage, ResumePage
+│   ├── components/
+│   │   ├── layout/                # Navbar, Footer
+│   │   ├── home/                  # Hero, Highlights, Research, Experience, Education,
+│   │   │                          # TechMarquee, GitHubActivity, SocialLinks
+│   │   ├── shared/                # Avatar, CoverArt, EmailPill, ProjectCard, Section
 │   │   └── ui/                    # SkyToggle, Gloss/Shimmer buttons, GooglyEyesButton, AmbientOrbs
 │   ├── App.jsx                    # theme + tiny router (/, /projects, /resume)
+│   ├── main.jsx
 │   └── index.css                  # design tokens (light/dark) and animations
-├── resume.tex                     # LaTeX source of the resume
+├── index.html
 ├── vercel.json                    # Vercel: serve index.html for /resume etc.
-└── index.html
+└── vite.config.js
 ```
 
 ## Getting started
@@ -67,13 +71,14 @@ npm run dev        # http://localhost:5173
 | `npm run preview` | Serve the production build locally |
 | `npm run lint` | Lint with oxlint |
 | `npm run update:activity` | Refresh the GitHub heatmap (needs the GitHub CLI, `gh auth login`) |
-| `npm run resume:preview` | Re-render the phone preview of the resume (needs `pip install pymupdf`) |
+| `npm run resume:build` | Build `resume/resume.tex` into `public/resume.pdf` and refresh the preview (needs pdflatex and `pip install pymupdf`) |
+| `npm run resume:preview` | Only re-render the phone preview from `public/resume.pdf` |
 
 ## Updating content
 
 - **Text, projects, experience, links:** edit `src/data/site.js`.
-- **Resume:** rebuild `resume.tex` (`pdflatex resume.tex`), copy the PDF to `public/resume.pdf`, then run `npm run resume:preview`.
-- **Avatar photo:** save it as `public/avatar.jpg` and pass `src="/avatar.jpg"` to `<Avatar />` in `src/components/Hero.jsx`.
+- **Resume:** edit `resume/resume.tex`, then run `npm run resume:build`.
+- **Avatar photo:** save it as `public/avatar.jpg` and pass `src="/avatar.jpg"` to `<Avatar />` in `src/components/home/Hero.jsx`.
 - **Colours:** change the tokens at the top of `src/index.css` (`--accent`, `--bg`, …); dark-mode values sit under `[data-theme="dark"]`.
 
 ## Deployment

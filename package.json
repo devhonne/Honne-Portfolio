@@ -9,6 +9,7 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "update:activity": "node scripts/update-github-activity.mjs",
+    "resume:build": "node scripts/build-resume.mjs",
     "resume:preview": "python scripts/resume-preview.py"
   },
   "dependencies": {

@@ -1,5 +1,5 @@
 import { Award, FileText } from "lucide-react";
-import { research } from "../data/site";
+import { research } from "../../data/site";
 
 export default function Research() {
   const { paper, patent } = research;

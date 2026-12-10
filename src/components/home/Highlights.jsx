@@ -1,4 +1,4 @@
-import { highlights } from "../data/site";
+import { highlights } from "../../data/site";
 
 export default function Highlights() {
   return (

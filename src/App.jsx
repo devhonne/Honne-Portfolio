@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { flushSync } from "react-dom";
-import Navbar from "./components/Navbar";
-import Footer from "./components/Footer";
+import Navbar from "./components/layout/Navbar";
+import Footer from "./components/layout/Footer";
 import AmbientOrbs from "./components/ui/AmbientOrbs";
 import HomePage from "./pages/HomePage";
 import ProjectsPage from "./pages/ProjectsPage";

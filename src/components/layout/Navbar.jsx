@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { FileText, FlaskConical, FolderKanban, Home, Mail } from "lucide-react";
-import SkyToggle from "./ui/SkyToggle";
-import { profile } from "../data/site";
+import SkyToggle from "../ui/SkyToggle";
+import { profile } from "../../data/site";
 
 // Floating liquid-glass navbar. On desktop the active page is marked by a pill
 // that slides between links; on phones the links move to a bottom tab bar

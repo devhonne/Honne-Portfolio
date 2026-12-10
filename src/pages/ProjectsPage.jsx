@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import ProjectCard from "../components/ProjectCard";
+import ProjectCard from "../components/shared/ProjectCard";
 import { projects } from "../data/site";
 
 export default function ProjectsPage() {

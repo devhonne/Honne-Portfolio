@@ -8,7 +8,7 @@ import {
   SiStreamlit, SiYolo,
 } from "react-icons/si";
 import { FaDatabase, FaJava } from "react-icons/fa6";
-import { techStack } from "../data/site";
+import { techStack } from "../../data/site";
 
 // Two rows of glass tech pills drifting in opposite directions. Scrolling the
 // page or dragging a row speeds them up, and they ease back afterwards.

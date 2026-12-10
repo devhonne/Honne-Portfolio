@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
-import { experience } from "../data/site";
+import { experience } from "../../data/site";
 
 export default function Experience() {
   const [open, setOpen] = useState(0);
