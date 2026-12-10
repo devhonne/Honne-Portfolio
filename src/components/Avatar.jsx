@@ -244,6 +244,7 @@ export default function Avatar({ src }) {
   const gaze = useGaze(boxRef);
   const blink = useBlink(!reduced && !src);
   const [boops, setBoops] = useState([]);
+  const happy = boops.length > 0;
 
   const boop = () => {
     const id = Date.now();
@@ -266,7 +267,7 @@ export default function Avatar({ src }) {
           {src ? (
             <img src={src} alt="Devi Sree Honne" className="h-full w-full object-cover" />
           ) : (
-            <Princess gaze={gaze} closed={blink} />
+            <Princess gaze={gaze} closed={blink} happy={happy} />
           )}
         </span>
       </motion.button>
