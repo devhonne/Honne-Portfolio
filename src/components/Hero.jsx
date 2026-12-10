@@ -39,12 +39,31 @@ export default function Hero({ navigate }) {
         <CoverArt />
       </div>
 
-      <div className="flex flex-col gap-5 px-1 sm:flex-row sm:items-start sm:justify-between">
-        <div className="-mt-16 ml-3 sm:-mt-20 sm:ml-8">
+      {/* Phones: picture, then name and bio, then the buttons.
+          Wider screens: picture with the name right under it on the left,
+          buttons on the right. */}
+      <div className="grid px-1 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-6">
+        <div className="-mt-16 ml-3 sm:-mt-20 sm:ml-8 lg:col-start-1 lg:row-start-1">
           <Avatar />
         </div>
-        <div className="flex flex-col gap-2.5 sm:mt-4 sm:items-end">
-          <div className="grid grid-cols-2 gap-2.5 sm:flex sm:gap-3">
+
+        <div className="mt-4 lg:col-start-1 lg:row-start-2 lg:mt-3">
+          <h1 id="hero-name" className="flex items-center gap-2 font-serif text-[2.6rem] leading-none tracking-tight text-ink sm:text-5xl">
+            {profile.name}
+            <BadgeCheck className="mt-1 h-6 w-6 shrink-0 text-sky-500" aria-label="Verified" />
+          </h1>
+          <p className="mt-3 h-9 text-[1.6rem] font-medium text-accent sm:text-[1.85rem]" aria-live="polite">
+            {typed}
+            <span className="caret ml-0.5 inline-block h-[1.1em] w-0.5 translate-y-1 bg-accent" aria-hidden="true" />
+          </p>
+          <p className="mt-2 text-[0.95rem] text-muted">{profile.tagline}</p>
+          <p className="mt-1 flex items-center gap-1.5 text-[0.95rem] text-muted">
+            <MapPin size={15} /> {profile.location}
+          </p>
+        </div>
+
+        <div className="mt-6 flex flex-col gap-2.5 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-4 lg:items-end">
+          <div className="grid grid-cols-2 gap-2.5 lg:flex lg:gap-3">
             <GlossButton
               href="/projects"
               onClick={(e) => {
@@ -66,23 +85,8 @@ export default function Hero({ navigate }) {
               View Resume <ArrowRight size={16} />
             </ShimmerButton>
           </div>
-          <EmailPill email={profile.email} className="self-start sm:self-end" />
+          <EmailPill email={profile.email} className="self-start lg:self-end" />
         </div>
-      </div>
-
-      <div className="mt-5 px-1">
-        <h1 id="hero-name" className="flex items-center gap-2 font-serif text-[2.6rem] leading-none tracking-tight text-ink sm:text-5xl">
-          {profile.name}
-          <BadgeCheck className="mt-1 h-6 w-6 shrink-0 text-sky-500" aria-label="Verified" />
-        </h1>
-        <p className="mt-3 h-9 text-[1.6rem] font-medium text-accent sm:text-[1.85rem]" aria-live="polite">
-          {typed}
-          <span className="caret ml-0.5 inline-block h-[1.1em] w-0.5 translate-y-1 bg-accent" aria-hidden="true" />
-        </p>
-        <p className="mt-2 text-[0.95rem] text-muted">{profile.tagline}</p>
-        <p className="mt-1 flex items-center gap-1.5 text-[0.95rem] text-muted">
-          <MapPin size={15} /> {profile.location}
-        </p>
       </div>
     </section>
   );
