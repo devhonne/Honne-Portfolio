@@ -8,8 +8,10 @@
     <title>Devi Sree Honne · AI/ML Research</title>
     <meta name="description" content="Devi Sree Honne — final-year B.Tech CSE (AI & ML) student at SRM University AP. Research in computer vision, TinyML and quantum machine learning; builds agentic AI with LangGraph and RAG." />
     <meta name="author" content="Devi Sree Honne" />
-    <meta name="theme-color" content="#fffdfb" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#110f10" media="(prefers-color-scheme: dark)" />
+    <!-- "only" stops phone browsers from forcing their own auto dark mode on the
+         page; the site has its own light and dark themes. -->
+    <meta name="color-scheme" content="only light" />
+    <meta name="theme-color" content="#fffdfb" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Devi Sree Honne · AI/ML Research" />
@@ -26,6 +28,8 @@
         var t = localStorage.getItem("theme");
         if (t === "dark" || (!t && matchMedia("(prefers-color-scheme: dark)").matches)) {
           document.documentElement.dataset.theme = "dark";
+          document.querySelector('meta[name="color-scheme"]').content = "only dark";
+          document.querySelector('meta[name="theme-color"]').content = "#110f10";
         }
       } catch (e) {}
     </script>

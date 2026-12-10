@@ -38,7 +38,7 @@
   --wm-ink: #3a2a30;
   --wm-top: 0.85;
   --wm-bottom: 0.04;
-  color-scheme: light;
+  color-scheme: only light;
 }
 
 [data-theme="dark"] {
@@ -75,7 +75,7 @@
   --wm-ink: #f6f0ee;
   --wm-top: 0.16;
   --wm-bottom: 0.03;
-  color-scheme: dark;
+  color-scheme: only dark;
 }
 
 @theme {
@@ -172,9 +172,11 @@
     box-shadow: var(--shadow);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
-  .btn-dark:hover,
-  .btn-light:hover {
-    transform: translateY(-2px);
+  @media (hover: hover) {
+    .btn-dark:hover,
+    .btn-light:hover {
+      transform: translateY(-2px);
+    }
   }
   .chip {
     display: inline-flex;
@@ -234,9 +236,13 @@
   button.liquid-glass {
     transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
   }
-  a.liquid-glass:hover,
-  button.liquid-glass:hover {
-    transform: translateY(-2px);
+  /* Lift on hover only where there is a real hover; on phones a tap would
+     otherwise leave the element stuck in its raised state. */
+  @media (hover: hover) {
+    a.liquid-glass:hover,
+    button.liquid-glass:hover {
+      transform: translateY(-2px);
+    }
   }
 
   .prose-soft strong {

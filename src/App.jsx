@@ -32,6 +32,9 @@ function useTheme() {
   );
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
+    // Keep the phone's browser bar and its auto-dark opt-out in step with the theme.
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#110f10" : "#fffdfb");
+    document.querySelector('meta[name="color-scheme"]')?.setAttribute("content", `only ${theme}`);
     try {
       localStorage.setItem("theme", theme);
     } catch {
@@ -69,6 +72,8 @@ export default function App() {
   // Liquid-glass sheen: point the highlight of the glass under the pointer at it.
   useEffect(() => {
     const onMove = (e) => {
+      // Touch would leave the glare parked wherever the finger last was.
+      if (e.pointerType === "touch") return;
       const el = e.target.closest?.(".liquid-glass");
       if (!el) return;
       const r = el.getBoundingClientRect();
