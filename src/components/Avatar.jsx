@@ -16,6 +16,7 @@ function useGaze(boxRef) {
   const sy = useSpring(y, { stiffness: 260, damping: 22, mass: 0.6 });
 
   useEffect(() => {
+    const idle = { timer: 0 };
     const lookAt = (px, py) => {
       const box = boxRef.current?.getBoundingClientRect();
       if (!box) return;
@@ -29,13 +30,29 @@ function useGaze(boxRef) {
       y.set(Math.sin(angle) * EYE_RANGE * 0.8 * reach);
     };
 
+    // When nobody is pointing (touch screens, or the cursor has been still a
+    // while) she glances around on her own.
+    const wander = () => {
+      clearTimeout(idle.timer);
+      idle.timer = setTimeout(function glance() {
+        const a = Math.random() * Math.PI * 2;
+        const r = Math.random() * EYE_RANGE;
+        x.set(Math.cos(a) * r);
+        y.set(Math.sin(a) * r * 0.6);
+        idle.timer = setTimeout(glance, 1800 + Math.random() * 2200);
+      }, 3500);
+    };
+
     const onMove = (e) => {
       lookAt(e.clientX, e.clientY);
+      wander();
     };
 
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("pointerdown", onMove, { passive: true });
+    wander();
     return () => {
+      clearTimeout(idle.timer);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", onMove);
     };
