@@ -261,7 +261,7 @@ export default function Avatar({ src }) {
         aria-label="Say hi to the princess"
         whileTap={{ scale: 0.94 }}
         transition={{ type: "spring", stiffness: 400, damping: 14 }}
-        className="relative grid h-24 w-24 place-items-center overflow-hidden rounded-full border-4 border-surface bg-surface shadow-[0_0_0_3px_var(--accent-tint),var(--shadow)] sm:h-32 sm:w-32"
+        className="liquid-glass relative block h-28 w-28 rounded-full p-1.5 sm:h-36 sm:w-36"
       >
         <span className="block h-full w-full overflow-hidden rounded-full shadow-[inset_0_0_0_1px_rgb(255_255_255/0.4)]">
           {src ? (
@@ -280,7 +280,7 @@ export default function Avatar({ src }) {
               <motion.span
                 key={`${id}-${i}`}
                 initial={{ opacity: 1, x: 0, y: 0, scale: 0.6 }}
-                animate={{ opacity: 0, x: Math.cos(angle) * 70, y: Math.sin(angle) * 70, scale: 1.1 }}
+                animate={{ opacity: 0, x: Math.cos(angle) * 80, y: Math.sin(angle) * 80, scale: 1.1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.85, ease: "easeOut" }}
                 className="pointer-events-none absolute top-1/2 left-1/2 -mt-2 -ml-2 text-base"

@@ -39,7 +39,7 @@ export default function Hero({ navigate }) {
       </div>
 
       <div className="flex flex-col gap-5 px-1 sm:flex-row sm:items-start sm:justify-between">
-        <div className="-mt-14 ml-3 sm:-mt-16 sm:ml-8">
+        <div className="-mt-16 ml-3 sm:-mt-20 sm:ml-8">
           <Avatar />
         </div>
         <div className="grid grid-cols-2 gap-2.5 sm:mt-4 sm:flex sm:gap-3">
