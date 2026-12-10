@@ -22,7 +22,7 @@ Personal portfolio of **Devi Sree Honne**, a final-year B.Tech CSE (AI & ML) stu
 ## Project structure
 
 ```text
-honne-Portfolio/
+Honne-Portfolio/
 ├── resume/
 │   └── resume.tex                 # LaTeX source of the resume (edit this)
 ├── public/                        # served as-is
@@ -58,8 +58,8 @@ honne-Portfolio/
 Requires Node.js 20 or newer.
 
 ```bash
-git clone https://github.com/devhonne/honne-Portfolio.git
-cd honne-Portfolio
+git clone https://github.com/devhonne/Honne-Portfolio.git
+cd Honne-Portfolio
 npm install
 npm run dev        # http://localhost:5173
 ```
@@ -85,7 +85,7 @@ npm run dev        # http://localhost:5173
 
 The site is static, so any static host works: build command `npm run build`, output directory `dist`.
 
-Pages such as `/resume` and `/projects` are handled in the browser, so the host must serve `index.html` for them. This is already set up for Vercel (`vercel.json`), Netlify (`public/_redirects`) and GitHub Pages (the build writes `dist/404.html`). On GitHub Pages, serve it from a custom domain or a `<user>.github.io` repo; a project sub-path like `/honne-Portfolio/` would also need `base` set in `vite.config.js`.
+Pages such as `/resume` and `/projects` are handled in the browser, so the host must serve `index.html` for them. This is already set up for Vercel (`vercel.json`), Netlify (`public/_redirects`) and GitHub Pages (the build writes `dist/404.html`). On GitHub Pages, serve it from a custom domain or a `<user>.github.io` repo; a project sub-path like `/Honne-Portfolio/` would also need `base` set in `vite.config.js`.
 
 ## License
 
