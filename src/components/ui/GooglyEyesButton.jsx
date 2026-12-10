@@ -66,7 +66,7 @@ export default function GooglyEyesButton({ href, label = "Let's talk", hoverLabe
       onBlur={() => setHover(false)}
       whileHover={{ scale: 1.03 }}
       whileTap={{ scale: 0.97 }}
-      className="relative inline-flex items-center gap-3 rounded-full bg-btn py-2 pr-2.5 pl-6 text-btn-ink shadow-[var(--shadow)] select-none"
+      className="relative inline-flex items-center gap-3 rounded-full bg-[#1d1a1b] py-2 pr-2.5 pl-6 text-white shadow-[var(--shadow)] dark:ring-1 dark:ring-white/15 select-none"
       style={{ WebkitTapHighlightColor: "transparent" }}
     >
       <span className="relative h-5 w-[92px] overflow-hidden">
