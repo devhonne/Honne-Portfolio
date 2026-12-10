@@ -330,18 +330,6 @@
   animation: orb-drift 26s ease-in-out infinite;
 }
 
-/* Marquee */
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.marquee-track {
-  animation: marquee var(--marquee-duration, 38s) linear infinite;
-}
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-
 /* Typing caret */
 @keyframes caret {
   50% { opacity: 0; }
