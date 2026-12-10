@@ -20,7 +20,7 @@ export default function SocialLinks() {
             <a
               href={href}
               {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-              className="flex items-center gap-2.5 rounded-2xl border border-line-soft bg-surface px-5 py-3.5 text-[0.95rem] font-semibold text-ink shadow-[var(--shadow)] transition-transform hover:-translate-y-0.5"
+              className="liquid-glass flex items-center gap-2.5 rounded-2xl px-5 py-3.5 text-[0.95rem] font-semibold text-ink"
             >
               <Icon size={18} aria-hidden="true" /> {label}
             </a>
