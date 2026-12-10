@@ -148,7 +148,7 @@ function NameWordmark({ name }) {
 
 export default function Footer() {
   return (
-    <footer className="mt-10 border-t border-line-soft">
+    <footer id="contact" className="mt-10 scroll-mt-10 border-t border-line-soft">
       <div className="mx-auto max-w-3xl px-4 pt-16 text-center">
         <p className="font-serif text-[2rem] leading-[1.15] italic text-ink sm:text-[2.4rem]">
           Have an idea?

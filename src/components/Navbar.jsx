@@ -9,11 +9,12 @@ import { profile } from "../data/site";
 // with icons.
 
 const links = [
-  { label: "Home", icon: Home, to: "/", match: (r) => r.path === "/" && r.section !== "research" },
+  { label: "Home", icon: Home, to: "/", match: (r) => r.path === "/" && !["research", "contact"].includes(r.section) },
   { label: "Projects", icon: FolderKanban, to: "/projects", match: (r) => r.path === "/projects" },
   { label: "Research", icon: FlaskConical, to: "/#research", match: (r) => r.path === "/" && r.section === "research" },
   { label: "Resume", icon: FileText, to: "/resume", match: (r) => r.path === "/resume" },
-  { label: "Let's talk", icon: Mail, href: `mailto:${profile.email}` },
+  // Scrolls down to the "Let's talk" section at the bottom of the home page.
+  { label: "Let's talk", icon: Mail, to: "/#contact", match: (r) => r.path === "/" && r.section === "contact" },
 ];
 
 const spring = { type: "spring", stiffness: 420, damping: 32 };
