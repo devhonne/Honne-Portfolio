@@ -68,7 +68,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative flex min-h-screen flex-col">
+    <div className="relative flex min-h-screen flex-col pb-24 md:pb-0">
       <AmbientOrbs />
       <Navbar route={route} navigate={navigate} theme={theme} onToggleTheme={toggleTheme} />
       <main className="flex-1 pt-20 sm:pt-24">
