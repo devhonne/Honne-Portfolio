@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowRight, BadgeCheck, MapPin } from "lucide-react";
 import CoverArt from "./CoverArt";
 import Avatar from "./Avatar";
+import EmailPill from "./EmailPill";
 import { GlossButton, ShimmerButton } from "./ui/Buttons";
 import { profile } from "../data/site";
 
@@ -42,27 +43,30 @@ export default function Hero({ navigate }) {
         <div className="-mt-16 ml-3 sm:-mt-20 sm:ml-8">
           <Avatar />
         </div>
-        <div className="grid grid-cols-2 gap-2.5 sm:mt-4 sm:flex sm:gap-3">
-          <GlossButton
-            href="/projects"
-            onClick={(e) => {
-              e.preventDefault();
-              navigate("/projects");
-            }}
-            className="max-sm:px-3 max-sm:text-sm"
-          >
-            View Projects <ArrowRight size={16} />
-          </GlossButton>
-          <ShimmerButton
-            href="/resume"
-            onClick={(e) => {
-              e.preventDefault();
-              navigate("/resume");
-            }}
-            className="max-sm:px-3 max-sm:text-sm"
-          >
-            View Resume <ArrowRight size={16} />
-          </ShimmerButton>
+        <div className="flex flex-col gap-2.5 sm:mt-4 sm:items-end">
+          <div className="grid grid-cols-2 gap-2.5 sm:flex sm:gap-3">
+            <GlossButton
+              href="/projects"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate("/projects");
+              }}
+              className="max-sm:px-3 max-sm:text-sm"
+            >
+              View Projects <ArrowRight size={16} />
+            </GlossButton>
+            <ShimmerButton
+              href="/resume"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate("/resume");
+              }}
+              className="max-sm:px-3 max-sm:text-sm"
+            >
+              View Resume <ArrowRight size={16} />
+            </ShimmerButton>
+          </div>
+          <EmailPill email={profile.email} className="self-start sm:self-end" />
         </div>
       </div>
 

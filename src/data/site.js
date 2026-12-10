@@ -11,7 +11,7 @@ export const profile = {
   ],
   tagline: "Final-year B.Tech CSE (AI & ML) · SRM University AP",
   location: "Andhra Pradesh, India",
-  email: "devisreehonne@gmail.com",
+  email: "dev@honne.in",
   resume: "/resume.pdf",
   links: {
     github: "https://github.com/devhonne",
