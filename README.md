@@ -2,6 +2,8 @@
 
 Personal portfolio of **Devi Sree Honne**, a final-year B.Tech CSE (AI & ML) student at SRM University AP, covering research in computer vision, TinyML and quantum machine learning, a published patent, and agentic AI projects.
 
+**Live site: [honne.in](https://honne.in)** · Email: [dev@honne.in](mailto:dev@honne.in)
+
 [![React](https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38BDF8?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
