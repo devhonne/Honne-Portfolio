@@ -1,0 +1,219 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Resume: Devi Sree Honne (single page)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[a4paper,10pt]{article}
+\usepackage{latexsym}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{ragged2e}
+\usepackage[empty]{fullpage}
+\usepackage{wrapfig}
+\usepackage{tabularx}
+\usepackage{titlesec}
+\usepackage{geometry}
+\usepackage{marvosym}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{cfr-lm}
+\usepackage[T1]{fontenc}
+\usepackage{fontawesome5}
+
+% Make ligatures (fi, fl, ffi) copy and parse correctly for ATS systems
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+% Tight margins for a single page
+\geometry{left=1.0cm, top=0.8cm, right=1.0cm, bottom=0.8cm}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\urlstyle{same}
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Compact section headings
+\titleformat{\section}{
+  \vspace{-12pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-6pt}]
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[2]{
+  \item{
+    \textbf{#1}{:\hspace{0.5mm}#2 \vspace{-1mm}}
+  }
+}
+
+% Achievement line: title, detail, date
+\newcommand{\resumePOR}[3]{
+\vspace{0.3mm}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \textbf{#1}: #2 & \textit{\small{#3}}
+    \end{tabular*}
+    \vspace{-3mm}
+}
+
+% Leadership role: title (may contain a link), description, date
+\newcommand{\resumeRole}[3]{
+\vspace{0.3mm}\item
+    \begin{tabular*}{0.97\textwidth}[t]{p{0.88\textwidth}@{\extracolsep{\fill}}r}
+        \textbf{#1}\\ {\small #2} & \textit{\small{#3}}
+    \end{tabular*}
+    \vspace{-2.5mm}
+}
+
+\newcommand{\resumeProject}[4]{
+\vspace{0.3mm}\item
+    \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \textbf{#1} & \textit{\footnotesize{#3}} \\
+        \footnotesize{\textit{#2}} & \footnotesize{#4}
+    \end{tabular*}
+    \vspace{-3.5mm}
+}
+
+\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-3pt}}
+\renewcommand{\labelitemi}{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand{\labelitemii}{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*,labelsep=0mm,itemsep=1pt]}
+\newcommand{\resumeHeadingSkillStart}{\begin{itemize}[leftmargin=*,itemsep=1mm, rightmargin=2ex]}
+\newcommand{\resumeItemListStart}{\begin{justify}\begin{itemize}[leftmargin=3ex, rightmargin=2ex, noitemsep,labelsep=1.2mm,itemsep=0mm]\small}
+
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}\vspace{0mm}}
+\newcommand{\resumeHeadingSkillEnd}{\end{itemize}\vspace{-1mm}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\end{justify}\vspace{-1.5mm}}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}%
+%---- End of packages and commands ------
+
+\newcommand{\name}{Devi Sree Honne}
+\newcommand{\course}{B.Tech in Computer Science and Engineering (AI \& ML)}
+\newcommand{\emaild}{devisreehonne@gmail.com}
+
+\begin{document}
+\fontfamily{cmr}\selectfont
+
+%----------HEADING-----------------
+\begin{center}
+    \textbf{\LARGE \name} \\ \vspace{2pt}
+    \small \course \ | \ SRM University AP \\ \vspace{2pt}
+    \small \faMapMarker*\ Andhra Pradesh, India \ | \ \href{mailto:\emaild}{\faEnvelope\ \emaild} \ | \
+    \href{https://github.com/devhonne}{\faGithub\ devhonne} \ | \
+    \href{https://www.linkedin.com/in/devisreehonne}{\faLinkedin\ devisreehonne}
+\end{center}
+\vspace{-12pt}
+
+\section{Summary}
+{\small Final-year B.Tech CSE (AI \& ML) student with research experience in Computer Vision, TinyML and AI-driven systems.
+Builds AI applications with Python, LangGraph, LangChain, RAG and LLMs; interested in Applied Research and Quantum Machine Learning.
+Co-author of a research paper on a privacy-aware women's safety system and contributor to a published patent application.}
+\vspace{-2mm}
+
+\section{Education}
+\resumeSubHeadingListStart
+  \item \textbf{B.Tech. in Computer Science and Engineering (AI \& ML)}, SRM University AP \hfill CGPA: 8.14/10 | 2023 - 27
+  \item \textbf{Intermediate}, Narayana Junior College, Tirupati \hfill 97.8\% | 2021 - 23
+  \item \textbf{SSC}, Z.P. High School, Gangavaram \hfill 94.83\% | 2020 - 21
+\resumeSubHeadingListEnd
+
+\section{Research Experience}
+\resumeSubHeadingListStart
+    \resumeProject
+      {Research Intern: Automatic Number Plate Recognition (ANPR)}
+      {SRM University AP}
+      {Aug 2025 - Dec 2025}
+      {}
+      \resumeItemListStart
+        \item {Worked on vehicle number plate recognition from traffic footage using Computer Vision and OCR.}
+        \item {Investigated recognition errors under varying image and video conditions.}
+      \resumeItemListEnd
+
+    \resumeProject
+      {Summer Research Intern: Pest Detection Using TinyML}
+      {SRM University AP}
+      {May 2025 - Jul 2025}
+      {}
+      \resumeItemListStart
+        \item {Explored lightweight pest image classification for resource-constrained embedded hardware.}
+        \item {Worked with an Arduino Nano 33 BLE and camera hardware for TinyML-based pest detection.}
+        \item {Contributed to the development of the TinyML-Based Pest Detection System; \textbf{patent application published}.}
+      \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\section{Publications and Patents}
+\resumeSubHeadingListStart
+    \resumeProject
+      {SafeHold SOS: An AI-Ready Privacy-Aware Safety Alert System for Women}
+      {SASIGD 2026, CBIT | Third Author}
+      {Aug 2026}
+      {}
+      \resumeItemListStart
+        \item {Co-authored research on an iOS emergency-assistance prototype using SwiftUI, Core Location, AVFoundation and privacy-aware design.}
+        \item {Explored AI-based audio distress classification on the ESC-50 environmental sound dataset; the Core ML sound classifier reached \textbf{87.36\% accuracy} on the held-out test split.}
+      \resumeItemListEnd
+
+    \resumeProject
+      {Patent: TinyML-Based Pest Detection System}
+      {Published Patent Application | Publication No. IN-202641108206}
+      {}
+      {}
+      \resumeItemListStart
+        \item {Contributed to a TinyML-based pest detection system designed for resource-constrained hardware.}
+      \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\section{Projects}
+\resumeSubHeadingListStart
+    \resumeProject
+      {Multi-Agent AI Research Intelligence Assistant}
+      {LangGraph, LangChain, RAG, LLMs, FastAPI, PostgreSQL, ChromaDB | \href{https://github.com/devhonne/multi-agent-ai-research-intelligence-assistant}{\faGithub}}
+      {}
+      {}
+      \resumeItemListStart
+        \item {Developed a multi-agent research assistant using LangGraph, LangChain, RAG and LLMs for literature analysis and research workflows.}
+        \item {Integrated FastAPI, PostgreSQL, ChromaDB and Server-Sent Events for persistent, real-time streaming workflows.}
+      \resumeItemListEnd
+
+    \resumeProject
+      {QML-Based Network Anomaly Detection}
+      {Quantum Machine Learning, Cybersecurity | \href{https://github.com/devhonne/qml-network-anomaly-detection}{\faGithub}}
+      {}
+      {}
+      \resumeItemListStart
+        \item {Explored Quantum Machine Learning approaches for network anomaly detection in cybersecurity.}
+      \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\section{Technical Skills}
+ \resumeHeadingSkillStart
+  \resumeSubItem{Languages}{Python, Java, SQL}
+  \resumeSubItem{AI/ML}{Machine Learning, Deep Learning, Computer Vision, OCR, TinyML, Quantum Machine Learning}
+  \resumeSubItem{Generative AI}{LLMs, RAG, LangChain, LangGraph, Agentic AI}
+  \resumeSubItem{Frameworks and Tools}{FastAPI, ChromaDB, PostgreSQL, Git, GitHub}
+  \resumeSubItem{CS Fundamentals}{Data Structures and Algorithms, Statistics, Problem Solving}
+ \resumeHeadingSkillEnd
+
+\section{Positions of Responsibility}
+\resumeSubHeadingListStart
+  \resumeRole
+    {Registration Cell Head, Qiskit Fall Fest 2026}
+    {SRM University AP: managed participant registrations and supported event coordination.}
+    {2026}
+\resumeSubHeadingListEnd
+
+\section{Certifications}
+\resumeSubHeadingListStart
+  \item \textbf{Oracle Certified Professional: Java SE 17 Developer}
+  \item \textbf{MongoDB Developer Learning Path}
+\resumeSubHeadingListEnd
+
+\end{document}

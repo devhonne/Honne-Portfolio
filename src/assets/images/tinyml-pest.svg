@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16" />
+      <stop offset="100%" stop-color="#020408" />
+    </linearGradient>
+    <linearGradient id="neonGreen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+    <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+    <linearGradient id="chipGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <filter id="glowGreen" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bg)" />
+
+  <!-- Grid overlay -->
+  <g opacity="0.08" stroke="#10b981" stroke-width="1">
+    <path d="M0 50 H800 M0 100 H800 M0 150 H800 M0 200 H800 M0 250 H800 M0 300 H800 M0 350 H800 M0 400 H800" />
+    <path d="M50 0 V450 M100 0 V450 M150 0 V450 M200 0 V450 M250 0 V450 M300 0 V450 M350 0 V450 M400 0 V450 M450 0 V450 M500 0 V450 M550 0 V450 M600 0 V450 M650 0 V450 M700 0 V450 M750 0 V450" />
+  </g>
+
+  <!-- Left: Agricultural Crop Leaf & Detection Target -->
+  <g transform="translate(140, 220)">
+    <!-- Stylized Leaf -->
+    <path d="M-60 80 C -90 -20, 20 -100, 100 -80 C 120 -10, 40 80, -60 80 Z" fill="url(#leafGrad)" opacity="0.4" stroke="#10b981" stroke-width="2" />
+    <path d="M-60 80 C 10 10, 50 -30, 100 -80" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+    <path d="M-10 40 C 20 40, 40 25, 60 10" stroke="#34d399" stroke-width="1.5" opacity="0.4" />
+    <path d="M20 5 C 40 -10, 60 -20, 80 -40" stroke="#34d399" stroke-width="1.5" opacity="0.4" />
+
+    <!-- Detection Bounding Box -->
+    <rect x="-20" y="-50" width="110" height="90" rx="6" fill="rgba(16, 185, 129, 0.08)" stroke="#10b981" stroke-width="2" stroke-dasharray="6 3" />
+    
+    <!-- Corner brackets -->
+    <path d="M-20 -40 V -50 H -10" stroke="#34d399" stroke-width="3" />
+    <path d="M80 -50 H 90 V -40" stroke="#34d399" stroke-width="3" />
+    <path d="M90 30 V 40 H 80" stroke="#34d399" stroke-width="3" />
+    <path d="M-10 40 H -20 V 30" stroke="#34d399" stroke-width="3" />
+
+    <!-- Detection Tag -->
+    <rect x="-20" y="-72" width="110" height="20" rx="4" fill="#065f46" stroke="#10b981" stroke-width="1" />
+    <text x="-15" y="-58" font-family="monospace" font-size="10" fill="#a7f3d0" font-weight="bold">PEST: 98.6% [INT8]</text>
+  </g>
+
+  <!-- Flow Connector: Quantized weights arrow -->
+  <g transform="translate(360, 225)" opacity="0.8">
+    <path d="M-40 0 L 40 0" stroke="url(#neonGreen)" stroke-width="2.5" stroke-dasharray="4 4" />
+    <circle cx="0" cy="0" r="14" fill="#0f172a" stroke="#10b981" stroke-width="1.5" />
+    <text x="0" y="4" font-family="monospace" font-size="9" fill="#34d399" text-anchor="middle">TFLite</text>
+  </g>
+
+  <!-- Right: Microcontroller / TinyML Edge Module -->
+  <g transform="translate(560, 225)">
+    <!-- MCU Base PCB -->
+    <rect x="-120" y="-100" width="240" height="200" rx="14" fill="url(#chipGrad)" stroke="#334155" stroke-width="2" />
+    
+    <!-- PCB Gold pins -->
+    <g fill="#f59e0b" opacity="0.8">
+      <rect x="-110" y="-105" width="12" height="6" rx="1" />
+      <rect x="-85" y="-105" width="12" height="6" rx="1" />
+      <rect x="-60" y="-105" width="12" height="6" rx="1" />
+      <rect x="-35" y="-105" width="12" height="6" rx="1" />
+      <rect x="25" y="-105" width="12" height="6" rx="1" />
+      <rect x="50" y="-105" width="12" height="6" rx="1" />
+      <rect x="75" y="-105" width="12" height="6" rx="1" />
+      <rect x="100" y="-105" width="12" height="6" rx="1" />
+      
+      <rect x="-110" y="99" width="12" height="6" rx="1" />
+      <rect x="-85" y="99" width="12" height="6" rx="1" />
+      <rect x="-60" y="99" width="12" height="6" rx="1" />
+      <rect x="-35" y="99" width="12" height="6" rx="1" />
+      <rect x="25" y="99" width="12" height="6" rx="1" />
+      <rect x="50" y="99" width="12" height="6" rx="1" />
+      <rect x="75" y="99" width="12" height="6" rx="1" />
+      <rect x="100" y="99" width="12" height="6" rx="1" />
+    </g>
+
+    <!-- Core SoC Chip -->
+    <rect x="-65" y="-55" width="130" height="110" rx="8" fill="#020617" stroke="#059669" stroke-width="1.5" />
+    
+    <text x="0" y="-25" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="700" fill="#f8fafc" text-anchor="middle">CORTEX-M4</text>
+    <text x="0" y="-5" font-family="monospace" font-size="10" fill="#10b981" text-anchor="middle">TinyML Inference</text>
+    <text x="0" y="16" font-family="monospace" font-size="9" fill="#94a3b8" text-anchor="middle">Latency: 28ms</text>
+    <text x="0" y="32" font-family="monospace" font-size="9" fill="#38bdf8" text-anchor="middle">RAM: 142 KB</text>
+
+    <!-- Status LEDs -->
+    <circle cx="-90" cy="-75" r="4" fill="#10b981" filter="url(#glowGreen)" />
+    <circle cx="-75" cy="-75" r="4" fill="#06b6d4" />
+    <circle cx="-60" cy="-75" r="4" fill="#6366f1" />
+  </g>
+
+  <!-- Top Banner / HUD Title -->
+  <g transform="translate(60, 50)">
+    <text x="0" y="0" font-family="monospace" font-size="12" fill="#10b981" letter-spacing="2">EDGE AI // SUB-MILLIWATT CLASSIFICATION</text>
+    <text x="0" y="24" font-family="'Plus Jakarta Sans', sans-serif" font-size="22" font-weight="800" fill="#ffffff">TinyML Agricultural Pest Detector</text>
+  </g>
+</svg>
+
