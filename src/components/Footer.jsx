@@ -1,98 +1,102 @@
-import React from 'react';
-import { ArrowUp, Mail } from 'lucide-react';
-import { Github, Linkedin } from './Icons';
-import { personalInfo, navItems } from '../data/portfolioData';
-import { scrollToSection } from '../utils/helpers';
+import { ArrowRight, Heart } from "lucide-react";
+import { profile } from "../data/site";
 
-const CURRENT_YEAR = new Date().getFullYear();
+const YEAR = new Date().getFullYear();
+
+// Original footer illustration: a little pumpkin carriage, a glass slipper and a
+// clock tower under falling hearts.
+function FooterArt() {
+  return (
+    <svg viewBox="0 0 520 150" className="mx-auto block w-full max-w-[520px]" role="img" aria-label="A pumpkin carriage, a clock tower and a glass slipper">
+      <defs>
+        <radialGradient id="ft-pumpkin" cx="0.38" cy="0.35" r="0.75">
+          <stop offset="0" stopColor="#ffc36a" />
+          <stop offset="1" stopColor="#e07f22" />
+        </radialGradient>
+        <linearGradient id="ft-glass" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#ffffff" stopOpacity="0.9" />
+          <stop offset="1" stopColor="#9fd0ff" stopOpacity="0.55" />
+        </linearGradient>
+      </defs>
+
+      {/* ground */}
+      <ellipse cx="260" cy="138" rx="250" ry="7" fill="var(--accent-tint)" opacity="0.6" />
+
+      {/* clock tower */}
+      <g transform="translate(70 22)">
+        <rect x="0" y="34" width="56" height="82" rx="4" fill="var(--cv-castle-low)" />
+        <polygon points="-6,36 28,0 62,36" fill="var(--cv-castle-top)" />
+        <circle cx="28" cy="62" r="17" fill="#fff8e6" stroke="#d4a133" strokeWidth="3" />
+        <line x1="28" y1="62" x2="28" y2="49" stroke="#3a2f16" strokeWidth="2.5" strokeLinecap="round" />
+        <g className="footer-hand" style={{ transformOrigin: "28px 62px" }}>
+          <line x1="28" y1="62" x2="28" y2="51" stroke="#3a2f16" strokeWidth="1.6" strokeLinecap="round" />
+        </g>
+        <rect x="20" y="92" width="16" height="24" rx="8" fill="var(--cv-window)" />
+      </g>
+
+      {/* pumpkin carriage */}
+      <g transform="translate(205 30)" className="footer-bob">
+        <ellipse cx="55" cy="56" rx="54" ry="40" fill="url(#ft-pumpkin)" />
+        <g fill="none" stroke="#b5661a" strokeOpacity="0.7" strokeWidth="2">
+          <path d="M55 16 C38 32 38 80 55 96" />
+          <path d="M55 16 C72 32 72 80 55 96" />
+          <path d="M55 16 C16 28 14 84 55 96" />
+          <path d="M55 16 C94 28 96 84 55 96" />
+        </g>
+        <path d="M42 44 a13 13 0 0 1 26 0 v15 h-26 Z" fill="#fde9a6" stroke="#d4a133" strokeWidth="2" />
+        <path d="M55 16 C53 5 62 1 66 6 C70 10 63 14 61 10" fill="none" stroke="#3e7a3a" strokeWidth="3" strokeLinecap="round" />
+        <path d="M12 92 Q55 104 98 92" fill="none" stroke="#d4a133" strokeWidth="3" strokeLinecap="round" />
+        {[22, 88].map((cx) => (
+          <g key={cx} transform={`translate(${cx} 98)`}>
+            <g className="footer-wheel">
+              <circle r="15" fill="none" stroke="#d4a133" strokeWidth="3" />
+              <path d="M-15 0 H15 M0 -15 V15 M-10.5 -10.5 L10.5 10.5 M-10.5 10.5 L10.5 -10.5" stroke="#d4a133" strokeWidth="1.8" />
+              <circle r="3.5" fill="#d4a133" />
+            </g>
+          </g>
+        ))}
+      </g>
+
+      {/* glass slipper */}
+      <g transform="translate(372 76)">
+        <path d="M6 32 L12 34 L8 60 L4 60 Z" fill="url(#ft-glass)" stroke="#bfe0ff" strokeWidth="1.2" />
+        <path d="M2 4 C0 18 2 28 8 34 C34 50 62 58 92 60 C104 61 110 52 103 44 C86 34 64 28 46 16 C32 7 18 2 2 4 Z" fill="url(#ft-glass)" stroke="#d8eeff" strokeWidth="1.6" />
+        <path d="M5 7 C22 9 36 16 46 25" fill="none" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" opacity="0.85" />
+      </g>
+
+      {/* sparkles */}
+      <g fill="#f3c74f">
+        <path className="cover-twinkle" d="M180 40 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2 z" />
+        <path className="cover-twinkle" style={{ animationDelay: "1s" }} d="M470 70 l1.6 4.5 4.5 1.6 -4.5 1.6 -1.6 4.5 -1.6 -4.5 -4.5 -1.6 4.5 -1.6 z" />
+        <path className="cover-twinkle" style={{ animationDelay: "1.8s" }} d="M340 26 l1.4 4 4 1.4 -4 1.4 -1.4 4 -1.4 -4 -4 -1.4 4 -1.4 z" />
+      </g>
+    </svg>
+  );
+}
 
 export default function Footer() {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   return (
-    <footer className="bg-pink-900 text-white mt-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-pink-700">
+    <footer className="mt-10 border-t border-line-soft">
+      <div className="mx-auto max-w-3xl px-4 pt-16 text-center">
+        <p className="font-serif text-[2rem] leading-[1.15] italic text-ink sm:text-[2.4rem]">
+          Have an idea?
+          <br />
+          Let&apos;s build something together.
+        </p>
+        <a href={`mailto:${profile.email}`} className="btn-light mt-7">
+          Let&apos;s Talk <ArrowRight size={16} />
+        </a>
+        <p className="mt-7 flex items-center justify-center gap-1.5 text-[0.95rem] text-muted">
+          Made with <Heart size={14} className="fill-accent text-accent" aria-label="love" /> and curiosity by
+          <span className="font-script text-xl text-ink">{profile.handle}</span>
+        </p>
 
-          {/* Brand info */}
-          <div className="md:col-span-5 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-white text-pink-900 flex items-center justify-center font-bold text-sm">
-                DH
-              </div>
-              <div>
-                <span className="text-lg font-semibold">{personalInfo.name}</span>
-                <p className="text-xs text-pink-200">{personalInfo.degree}</p>
-              </div>
-            </div>
-
-            <p className="text-sm text-pink-100 leading-relaxed max-w-sm">
-              Engineering edge-native machine learning models, robust distributed data pipelines, and hybrid quantum circuits. Based at {personalInfo.university}.
-            </p>
-
-            <div className="flex items-center gap-4 text-xl">
-              <a href={personalInfo.links.github} target="_blank" rel="noopener noreferrer" className="hover:text-pink-400 transition" aria-label="GitHub">
-                <Github className="w-5 h-5" />
-              </a>
-              <a href={personalInfo.links.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-pink-400 transition" aria-label="LinkedIn">
-                <Linkedin className="w-5 h-5" />
-              </a>
-              <a href={`mailto:${personalInfo.links.email}`} className="hover:text-pink-400 transition" aria-label="Email">
-                <Mail className="w-5 h-5" />
-              </a>
-            </div>
-          </div>
-
-          {/* Quick Nav Links */}
-          <div className="md:col-span-4 space-y-3">
-            <h4 className="text-sm font-semibold uppercase tracking-wider">Navigation</h4>
-            <div className="grid grid-cols-2 gap-2 text-sm">
-              {navItems.map((item) => (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSection(item.href.substring(1));
-                  }}
-                  className="text-pink-100 hover:text-pink-400 transition py-1"
-                >
-                  {item.name}
-                </a>
-              ))}
-            </div>
-          </div>
-
-          {/* Tech Stack credits */}
-          <div className="md:col-span-3 space-y-3">
-            <h4 className="text-sm font-semibold uppercase tracking-wider">Built With Modern Stack</h4>
-            <div className="flex flex-wrap gap-1.5 text-xs">
-              {['React 19', 'Vite', 'Tailwind CSS', 'Framer Motion', 'Lucide Icons'].map((t) => (
-                <span key={t} className="px-2.5 py-1 rounded-full bg-pink-800">{t}</span>
-              ))}
-            </div>
-            <p className="text-xs text-pink-200 pt-2">
-              Optimized for performance, responsiveness, and recruiter readability.
-            </p>
-          </div>
+        <div className="relative mt-10 pb-4">
+          <span className="footer-float absolute top-2 left-[22%] text-accent/60" aria-hidden="true">♥</span>
+          <span className="footer-float absolute top-10 right-[20%] text-accent/50" style={{ animationDelay: "1.4s" }} aria-hidden="true">♥</span>
+          <FooterArt />
         </div>
-
-        {/* Bottom Bar */}
-        <div className="pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="text-sm md:text-base font-semibold text-center md:text-left">
-            © {CURRENT_YEAR} {personalInfo.name}. All rights reserved. • {personalInfo.university}
-          </div>
-
-          <button
-            onClick={scrollToTop}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-black hover:bg-pink-100 transition active:scale-90 cursor-pointer text-sm"
-          >
-            <span>Back to top</span>
-            <ArrowUp className="w-3.5 h-3.5" />
-          </button>
-        </div>
+        <p className="pb-8 text-xs text-muted">© {YEAR} {profile.name}</p>
       </div>
     </footer>
   );

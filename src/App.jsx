@@ -1,66 +1,65 @@
-import React, { useState } from 'react';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import About from './components/About';
-import Skills from './components/Skills';
-import Projects from './components/Projects';
-import Experience from './components/Experience';
-import Research from './components/Research';
-import Certifications from './components/Certifications';
-import Achievements from './components/Achievements';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
-import ResumeModal from './components/ResumeModal';
+import { useCallback, useEffect, useState } from "react";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import HomePage from "./pages/HomePage";
+import ProjectsPage from "./pages/ProjectsPage";
+
+// Tiny hash router: "#/" is home, "#/projects" is the projects page.
+// A section on home can be targeted with "#/?s=research".
+function readRoute() {
+  const hash = window.location.hash.replace(/^#/, "") || "/";
+  const [path, query = ""] = hash.split("?");
+  const section = new URLSearchParams(query).get("s");
+  return { path: path === "/projects" ? "/projects" : "/", section };
+}
+
+function useTheme() {
+  const [theme, setTheme] = useState(() =>
+    document.documentElement.dataset.theme === "dark" ? "dark" : "light",
+  );
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {
+      /* storage unavailable: theme still applies for this visit */
+    }
+  }, [theme]);
+  return [theme, () => setTheme((t) => (t === "dark" ? "light" : "dark"))];
+}
 
 export default function App() {
-  const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
+  const [route, setRoute] = useState(readRoute);
+  const [theme, toggleTheme] = useTheme();
 
-  const openResume = () => setIsResumeModalOpen(true);
-  const closeResume = () => setIsResumeModalOpen(false);
+  useEffect(() => {
+    const onHash = () => setRoute(readRoute());
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+
+  // Scroll to a home section, or to the top on page change.
+  useEffect(() => {
+    if (route.section) {
+      requestAnimationFrame(() =>
+        document.getElementById(route.section)?.scrollIntoView({ behavior: "smooth", block: "start" }),
+      );
+    } else {
+      window.scrollTo({ top: 0 });
+    }
+  }, [route]);
+
+  const navigate = useCallback((to) => {
+    window.location.hash = to;
+  }, []);
 
   return (
-    <div className="min-h-screen bg-neutral-100 text-black relative">
-      {/* Fixed Navigation Bar */}
-      <Navbar onOpenResume={openResume} />
-
-      {/* Main Content Sections */}
-      <main className="relative flex flex-col">
-        {/* 1. Hero Section */}
-        <Hero onOpenResume={openResume} />
-
-        {/* 2. About Me Section */}
-        <About />
-
-        {/* 3. Technical Skills Section */}
-        <Skills />
-
-        {/* 4. Projects Section */}
-        <Projects />
-
-        {/* 5. Experience Section */}
-        <Experience />
-
-        {/* 6. Research & Publications Section */}
-        <Research />
-
-        {/* 7. Certifications Section */}
-        <Certifications />
-
-        {/* 8. Achievements Section */}
-        <Achievements />
-
-        {/* 9. Contact Section */}
-        <Contact />
+    <div className="min-h-screen flex flex-col">
+      <Navbar route={route} navigate={navigate} theme={theme} onToggleTheme={toggleTheme} />
+      <main className="flex-1 pt-20 sm:pt-24">
+        {route.path === "/projects" ? <ProjectsPage /> : <HomePage navigate={navigate} />}
       </main>
-
-      {/* Footer */}
       <Footer />
-
-      {/* Resume Viewer & Downloader Modal */}
-      <ResumeModal
-        isOpen={isResumeModalOpen}
-        onClose={closeResume}
-      />
     </div>
   );
 }
