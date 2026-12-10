@@ -31,7 +31,7 @@ export default function ProjectsPage() {
               onClick={() => setFilter(name)}
               aria-pressed={active}
               className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[0.92rem] font-medium transition-colors ${
-                active ? "border-btn bg-btn text-btn-ink" : "border-line-soft bg-surface text-ink-soft hover:border-line"
+                active ? "border-btn bg-btn text-btn-ink" : "liquid-glass text-ink-soft"
               }`}
             >
               {name}
