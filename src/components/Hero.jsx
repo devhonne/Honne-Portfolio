@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowRight, ArrowUpRight, BadgeCheck, MapPin } from "lucide-react";
 import CoverArt from "./CoverArt";
 import Avatar from "./Avatar";
+import { GlossButton, ShimmerButton } from "./ui/Buttons";
 import { profile } from "../data/site";
 
 function useTypewriter(words, { type = 85, erase = 45, hold = 1500 } = {}) {
@@ -42,19 +43,19 @@ export default function Hero({ navigate }) {
           <Avatar />
         </div>
         <div className="grid grid-cols-2 gap-2.5 sm:mt-4 sm:flex sm:gap-3">
-          <a
+          <GlossButton
             href="#/projects"
             onClick={(e) => {
               e.preventDefault();
               navigate("/projects");
             }}
-            className="btn-dark justify-center max-sm:px-3 max-sm:text-sm"
+            className="max-sm:px-3 max-sm:text-sm"
           >
             View Projects <ArrowRight size={16} />
-          </a>
-          <a href={profile.resume} target="_blank" rel="noreferrer" className="btn-light justify-center max-sm:px-3 max-sm:text-sm">
+          </GlossButton>
+          <ShimmerButton href={profile.resume} target="_blank" rel="noreferrer" className="max-sm:px-3 max-sm:text-sm">
             View Resume <ArrowUpRight size={16} />
-          </a>
+          </ShimmerButton>
         </div>
       </div>
 
