@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import AmbientOrbs from "./components/ui/AmbientOrbs";
 import HomePage from "./pages/HomePage";
 import ProjectsPage from "./pages/ProjectsPage";
 
@@ -54,7 +55,8 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="relative flex min-h-screen flex-col">
+      <AmbientOrbs />
       <Navbar route={route} navigate={navigate} theme={theme} onToggleTheme={toggleTheme} />
       <main className="flex-1 pt-20 sm:pt-24">
         {route.path === "/projects" ? <ProjectsPage /> : <HomePage navigate={navigate} />}
