@@ -1,6 +1,6 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
-import { Heart } from "lucide-react";
+import { Check, Copy, Heart } from "lucide-react";
 import GooglyEyesButton from "./ui/GooglyEyesButton";
 import { profile } from "../data/site";
 
@@ -146,6 +146,61 @@ function NameWordmark({ name }) {
   );
 }
 
+// The email in very large type, with the honne.in domain picked out in a slow
+// shimmering gradient. Clicking it writes an email; the button copies it.
+function BigEmail({ email }) {
+  const [copied, setCopied] = useState(false);
+  const at = email.indexOf("@");
+  const user = email.slice(0, at);
+  const domain = email.slice(at + 1);
+
+  useEffect(() => {
+    if (!copied) return undefined;
+    const t = setTimeout(() => setCopied(false), 1800);
+    return () => clearTimeout(t);
+  }, [copied]);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopied(true);
+    } catch {
+      window.location.href = `mailto:${email}`;
+    }
+  };
+
+  return (
+    <div className="mt-10 flex flex-col items-center">
+      <p className="text-[0.72rem] font-semibold tracking-[0.25em] text-muted uppercase">Write to me at</p>
+      <a
+        href={`mailto:${email}`}
+        className="group mt-3 whitespace-nowrap font-serif text-[clamp(3.1rem,17vw,8.5rem)] leading-[1.05] tracking-tight"
+      >
+        <span className="text-ink">{user}</span>
+        <span className="text-muted/70">@</span>
+        <span className="relative inline-block italic">
+          <span className="domain-shine pr-[0.06em]">{domain}</span>
+          <span
+            className="absolute inset-x-0 -bottom-1 h-[3px] origin-left scale-x-0 rounded-full bg-accent transition-transform duration-500 ease-out group-hover:scale-x-100"
+            aria-hidden="true"
+          />
+        </span>
+      </a>
+      <button
+        type="button"
+        onClick={copy}
+        className="liquid-glass mt-5 inline-flex items-center gap-2 rounded-full px-4 py-2 text-[0.88rem] font-medium text-ink-soft"
+      >
+        {copied ? <Check size={15} className="text-emerald-500" /> : <Copy size={15} />}
+        {copied ? "Copied!" : "Copy email"}
+      </button>
+      <span className="sr-only" aria-live="polite">
+        {copied ? "Email address copied" : ""}
+      </span>
+    </div>
+  );
+}
+
 export default function Footer() {
   return (
     <footer id="contact" className="mt-10 scroll-mt-10 border-t border-line-soft">
@@ -155,7 +210,8 @@ export default function Footer() {
           <br />
           Let&apos;s build something together.
         </p>
-        <div className="mt-7">
+        <BigEmail email={profile.email} />
+        <div className="mt-8">
           <GooglyEyesButton href={`mailto:${profile.email}`} />
         </div>
         <p className="mt-7 flex items-center justify-center gap-1.5 text-[0.95rem] text-muted">
