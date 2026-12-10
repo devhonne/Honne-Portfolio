@@ -92,7 +92,7 @@ function NameWordmark({ name }) {
     const r = svgRef.current?.getBoundingClientRect();
     if (!r) return;
     x.set(((e.clientX - r.left) / r.width) * 1000);
-    y.set(((e.clientY - r.top) / r.height) * 214);
+    y.set(((e.clientY - r.top) / r.height) * 192);
   };
 
   const text = (props) => (
@@ -112,7 +112,7 @@ function NameWordmark({ name }) {
   return (
     <svg
       ref={svgRef}
-      viewBox="0 0 1000 214"
+      viewBox="0 0 1000 192"
       className="block w-full select-none"
       role="img"
       aria-label={name}
@@ -134,7 +134,7 @@ function NameWordmark({ name }) {
           <stop offset="0" stopColor="#fff" />
           <stop offset="1" stopColor="#fff" stopOpacity="0" />
         </radialGradient>
-        <mask id="wm-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="214">
+        <mask id="wm-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="192">
           <motion.circle cx={sx} cy={sy} r="210" fill="url(#wm-spot)" />
         </mask>
       </defs>
