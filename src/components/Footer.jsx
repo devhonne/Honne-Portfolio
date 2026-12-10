@@ -1,4 +1,5 @@
-import { ArrowRight, Heart } from "lucide-react";
+import { Heart } from "lucide-react";
+import GooglyEyesButton from "./ui/GooglyEyesButton";
 import { profile } from "../data/site";
 
 const YEAR = new Date().getFullYear();
@@ -83,9 +84,9 @@ export default function Footer() {
           <br />
           Let&apos;s build something together.
         </p>
-        <a href={`mailto:${profile.email}`} className="btn-light mt-7">
-          Let&apos;s Talk <ArrowRight size={16} />
-        </a>
+        <div className="mt-7">
+          <GooglyEyesButton href={`mailto:${profile.email}`} />
+        </div>
         <p className="mt-7 flex items-center justify-center gap-1.5 text-[0.95rem] text-muted">
           Made with <Heart size={14} className="fill-accent text-accent" aria-label="love" /> and curiosity by
           <span className="font-script text-xl text-ink">{profile.handle}</span>
