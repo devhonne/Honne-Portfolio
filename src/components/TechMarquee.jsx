@@ -10,7 +10,7 @@ import {
 import { FaDatabase, FaJava } from "react-icons/fa6";
 import { techStack } from "../data/site";
 
-// Two rows of tech pills drifting in opposite directions. Scrolling the
+// Two rows of glass tech pills drifting in opposite directions. Scrolling the
 // page or dragging a row speeds them up, and they ease back afterwards.
 
 const icons = {
@@ -22,7 +22,7 @@ const icons = {
 function Pill({ name, icon, color }) {
   const Icon = icons[icon];
   return (
-    <li className="flex shrink-0 items-center gap-2 rounded-full border border-line-soft bg-surface px-4 py-2 text-[0.92rem] font-medium text-ink-soft shadow-[0_4px_14px_-8px_rgb(0_0_0/0.25)]">
+    <li className="liquid-glass flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-[0.92rem] font-medium text-ink-soft">
       {Icon && <Icon size={16} style={{ color }} className="tech-icon" aria-hidden="true" />}
       {name}
     </li>
