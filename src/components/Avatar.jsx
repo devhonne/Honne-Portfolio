@@ -3,11 +3,16 @@ import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motio
 
 // Original fairytale-princess portrait (a nod to the Cinderella story: golden
 // updo, glass-blue gown and a glass-drop necklace). Her eyes follow the cursor,
-// or your finger on touch screens.
+// or your finger on touch screens, and she blinks now and then.
 // To use a photo instead, put it at public/avatar.jpg and pass src="/avatar.jpg".
 
 const EYE_RANGE = 1.9; // how far (in SVG units) the irises can travel
 const EYES_AT = { x: 60 / 120, y: 59 / 120 }; // midpoint between the eyes, as a fraction of the box
+
+function useReducedMotion() {
+  const [reduced] = useState(() => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false);
+  return reduced;
+}
 
 function useGaze(boxRef) {
   const x = useMotionValue(0);
@@ -59,6 +64,26 @@ function useGaze(boxRef) {
   }, [boxRef, x, y]);
 
   return { x: sx, y: sy };
+}
+
+function useBlink(enabled) {
+  const [closed, setClosed] = useState(false);
+  useEffect(() => {
+    if (!enabled) return undefined;
+    let t;
+    const loop = () => {
+      t = setTimeout(() => {
+        setClosed(true);
+        t = setTimeout(() => {
+          setClosed(false);
+          loop();
+        }, 140);
+      }, 2600 + Math.random() * 3200);
+    };
+    loop();
+    return () => clearTimeout(t);
+  }, [enabled]);
+  return closed;
 }
 
 function Eye({ cx, gaze, closed, happy }) {
@@ -215,7 +240,9 @@ function Princess({ gaze, closed, happy }) {
 
 export default function Avatar({ src }) {
   const boxRef = useRef(null);
+  const reduced = useReducedMotion();
   const gaze = useGaze(boxRef);
+  const blink = useBlink(!reduced && !src);
   const [boops, setBoops] = useState([]);
 
   const boop = () => {
@@ -239,7 +266,7 @@ export default function Avatar({ src }) {
           {src ? (
             <img src={src} alt="Devi Sree Honne" className="h-full w-full object-cover" />
           ) : (
-            <Princess gaze={gaze} />
+            <Princess gaze={gaze} closed={blink} />
           )}
         </span>
       </motion.button>
