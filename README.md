@@ -9,11 +9,12 @@ Personal portfolio of **Devi Sree Honne**, a final-year B.Tech CSE (AI & ML) stu
 
 ## Features
 
-- **Hero** with an illustrated fairytale cover (dusk in light mode, midnight in dark mode), a clickable monogram avatar and a typing role line
+- **Hero** with an illustrated fairytale cover (dusk in light mode, midnight in dark mode), a fairytale-princess avatar whose eyes follow your cursor (or finger) and blink, and a typing role line
+- **Liquid glass** navbar, tiles, pills and buttons over softly drifting colour orbs, with a sheen that follows the pointer
 - **Sections:** at-a-glance stats, about, scrolling tech stack, research paper and patent, experience accordion, featured projects, education and certifications, GitHub activity heatmap, and links
 - **Projects page** with category filters and a card for every project
 - **Light and dark themes**, saved per visitor, with no flash on load
-- Responsive down to phone width, keyboard accessible, and respects reduced-motion settings
+- Responsive down to phone width (with a glass bottom tab bar on phones), keyboard accessible, and respects reduced-motion settings
 
 ## Project structure
 
@@ -32,7 +33,8 @@ Devisree-portfolio/
 │   │   ├── HomePage.jsx
 │   │   └── ProjectsPage.jsx
 │   ├── components/                # Navbar, Hero, CoverArt, Avatar, Research,
-│   │                              # Experience, ProjectCard, GitHubActivity, Footer…
+│   │   │                          # Experience, ProjectCard, GitHubActivity, Footer…
+│   │   └── ui/                    # SkyToggle, Gloss/Shimmer buttons, GooglyEyesButton, AmbientOrbs
 │   ├── App.jsx                    # theme + tiny hash router (#/ and #/projects)
 │   └── index.css                  # design tokens (light/dark) and animations
 ├── resume.tex                     # LaTeX source of the resume
