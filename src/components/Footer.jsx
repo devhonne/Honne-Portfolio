@@ -122,8 +122,8 @@ function NameWordmark({ name }) {
     >
       <defs>
         <linearGradient id="wm-fade" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="var(--ink)" stopOpacity="0.16" />
-          <stop offset="1" stopColor="var(--ink)" stopOpacity="0.03" />
+          <stop offset="0" style={{ stopColor: "var(--wm-ink)", stopOpacity: "var(--wm-top)" }} />
+          <stop offset="1" style={{ stopColor: "var(--wm-ink)", stopOpacity: "var(--wm-bottom)" }} />
         </linearGradient>
         <linearGradient id="wm-glow" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#f4a7c1" />

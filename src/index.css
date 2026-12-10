@@ -35,6 +35,9 @@
   --orb-1: #f9b8cf;
   --orb-2: #c9c2f2;
   --orb-3: #ffe1a8;
+  --wm-ink: #111111;
+  --wm-top: 1;
+  --wm-bottom: 1;
   color-scheme: light;
 }
 
@@ -69,6 +72,9 @@
   --orb-1: #6b1f45;
   --orb-2: #23306e;
   --orb-3: #4a3410;
+  --wm-ink: #f6f0ee;
+  --wm-top: 0.16;
+  --wm-bottom: 0.03;
   color-scheme: dark;
 }
 
